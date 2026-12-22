@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PWN2OWN في جانت 2027 — بقيادة Smail Man 54 | التسجيل الرسمي</title>
+  <meta name="description" content="أكبر وأخطر مسابقة 0-Day في قلب الصحراء الجزائرية بولاية جانت ليلة رأس السنة 2027. الجائزة: 7000 دج عبر BaridiMob + حقيبة ذكية قيمة حقيقية 420$!" />
+
+  <!-- Inline SVG Favicon (Algerian Cyber Crescent / Terminal) to prevent 404 -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306080e' stroke='%2300ff66' stroke-width='4'/%3E%3Crect x='4' y='4' width='20' height='6' rx='2' fill='%23006233'/%3E%3Crect x='24' y='4' width='16' height='6' rx='2' fill='%23ffffff'/%3E%3Crect x='40' y='4' width='20' height='6' rx='2' fill='%23d21034'/%3E%3Ctext x='32' y='45' font-family='monospace' font-weight='bold' font-size='26' text-anchor='middle' fill='%2300ff66'%3E%3E_%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts: Cairo + Tajawal + JetBrains Mono + Noto Color Emoji -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&family=Noto+Color+Emoji&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Matrix / Sahara Code Rain Canvas -->
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Breaking News Ticker -->
+  <div class="ticker-bar" role="region" aria-label="أخبار عاجلة من جانت">
+    <div class="ticker-label">🚨 عاجل جانت</div>
+    <div class="ticker-track">
+      <div class="ticker-content">
+        <span>🐪 الجمل مول الكاسك راهو يراقب الترافيك حالياً</span>
+        <span>•</span>
+        <span>💳 تحويل الجائزة <bdi dir="ltr">7,000 DA</bdi> مضمون عبر <bdi dir="ltr">BaridiMob</bdi> (غير كي يمشي الريزو تاع لابوسط)</span>
+        <span>•</span>
+        <span>🎒 الحقيبة الذكية قيمتها الحقيقية <bdi dir="ltr">420$</bdi> — ممنوع تقلّب عليها في <bdi dir="ltr">AliExpress</bdi></span>
+        <span>•</span>
+        <span>☕ اللي يخسر المسابقة يغسل كيسان التاي الصحراوي بلا نقاش</span>
+        <span>•</span>
+        <span>🏴‍☠️ "مؤتمر قراصنة أخلاقيين" بصح المنظم لابس بادج <bdi dir="ltr">BLACK HAT</bdi></span>
+        <span>•</span>
+        <span>🔥 ما عندكش المهارات؟ ماشي مشكل... غير سيي!</span>
+        <span>•</span>
+        <span>🐪 الجمل مول الكاسك راهو يراقب الترافيك حالياً</span>
+        <span>•</span>
+        <span>💳 تحويل الجائزة <bdi dir="ltr">7,000 DA</bdi> مضمون عبر <bdi dir="ltr">BaridiMob</bdi> (غير كي يمشي الريزو تاع لابوسط)</span>
+        <span>•</span>
+        <span>🎒 الحقيبة الذكية قيمتها الحقيقية <bdi dir="ltr">420$</bdi> — ممنوع تقلّب عليها في <bdi dir="ltr">AliExpress</bdi></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-flag-svg" aria-label="علم الجزائر">
+          <svg viewBox="0 0 36 24" width="34" height="22" aria-hidden="true">
+            <rect width="18" height="24" fill="#006233"/>
+            <rect x="18" width="18" height="24" fill="#ffffff"/>
+            <path d="M21.2 7.2a5.5 5.5 0 1 0 0 9.6 4.4 4.4 0 1 1 0-9.6z" fill="#d21034"/>
+            <polygon points="21.5,9.6 22.1,11.3 23.9,11.3 22.4,12.3 23,14 21.5,13 20,14 20.6,12.3 19.1,11.3 20.9,11.3" fill="#d21034"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title" dir="ltr">PWN2OWN <span class="accent-gold">DJANET</span></span>
+          <span class="brand-sub">بتنظيم الأسطورة <bdi dir="ltr">Smail Man 54</bdi></span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#prizes">الجائزة الأسطورية</a>
+        <a href="#terminal">تاستي مستواك</a>
+        <a href="#rules">القوانين</a>
+        <a href="#crew">الطاقم والجمل</a>
+        <a href="#schedule">البرنامج</a>
+        <a href="#faq">الأسئلة</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="cmatrix-toggle" class="btn-ghost btn-sm" title="شغّل وضع الهاكر للستوري">
+          <span class="mono" dir="ltr">&gt;_ cmatrix</span>
+        </button>
+        <a href="#register" class="btn-primary btn-sm">سجّل دوك!</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero">
+      <div class="hero-glow hero-glow-green" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-gold" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <!-- Hero Copy -->
+        <div class="hero-content">
+          <div class="hero-badges">
+            <span class="pill pill-red">🔴 <bdi dir="ltr">0-DAY COMPITITION!</bdi></span>
+            <span class="pill pill-gold">📍 ولاية جانت (56) — ليلة رأس السنة 2027</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="glitch-text" dir="ltr" data-text="PWN2OWN">PWN2OWN</span>
+            في قلب الصحراء!
+            <span class="hero-subtitle-line">هاكي، نافس، اربح... <span class="text-red">ولا اقعد ابكي تحت النخلة 😂</span></span>
+          </h1>
+
+          <p class="hero-lead">
+            أخيراً وصلت المسابقة اللي هزّت <strong>الولاية 56</strong> وخلعت <strong>سيليكون فالي</strong>!
+            <strong>ما عندكش المهارات؟ ماشي مشكل... غير سيي!</strong>
+            حتى لو تعرف غير تفتح <code dir="ltr">cmd</code> وتكتب <code dir="ltr">color a</code> وتدير روحك هاكر في الدار،
+            <strong class="text-gold" dir="ltr">Smail Man 54</strong> راهو يستنا فيك على العرش الذهبي بالتاي الصحراوي و <strong class="text-green" dir="ltr">7,000 DA</strong> واجدين في <bdi dir="ltr">BaridiMob</bdi>&rlm;!
+          </p>
+
+          <!-- Live Countdown to New Year Eve 2027 -->
+          <div class="countdown-box" aria-label="العد التنازلي لليلة رأس السنة 2027 في جانت">
+            <div class="countdown-header">
+              <span>⏳ باقي على انطلاق الهجوم الصحراوي (ليلة رأس السنة 2027):</span>
+              <span class="live-dot"><i aria-hidden="true"></i> LIVE</span>
+            </div>
+            <div class="countdown-grid" dir="ltr" id="countdown">
+              <div class="cd-unit">
+                <span class="cd-num" id="cd-days">09</span>
+                <span class="cd-lbl">يوم</span>
+              </div>
+              <div class="cd-sep">:</div>
+              <div class="cd-unit">
+                <span class="cd-num" id="cd-hours">03</span>
+                <span class="cd-lbl">ساعة</span>
+              </div>
+              <div class="cd-sep">:</div>
+              <div class="cd-unit">
+                <span class="cd-num" id="cd-mins">58</span>
+                <span class="cd-lbl">دقيقة</span>
+              </div>
+              <div class="cd-sep">:</div>
+              <div class="cd-unit">
+                <span class="cd-num" id="cd-secs">19</span>
+                <span class="cd-lbl">ثانية</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero CTAs -->
+          <div class="hero-ctas">
+            <a href="#register" class="btn-primary btn-lg">
+              <span>🔥 سجّل روحك قبل ما يروح البوص</span>
+              <small>التسجيل باطل (0 دج) — الكاريزما مضمونة</small>
+            </a>
+            <a href="#prizes" class="btn-outline btn-lg">
+              <span>🎒 شوف الجائزة (7000 دج + الساك 420$)</span>
+            </a>
+          </div>
+
+          <!-- Hilarious Trust Strip -->
+          <div class="trust-strip">
+            <div class="trust-item">
+              <span class="trust-icon">🐪</span>
+              <div>
+                <strong>واي-فاي الجمل 4G</strong>
+                <small dir="ltr">Ping: 999ms (Inshallah)</small>
+              </div>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon">💳</span>
+              <div>
+                <strong>خلاص بـ BaridiMob</strong>
+                <small>فوري... كي ما يكونش الريزو طايح</small>
+              </div>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon">🎭</span>
+              <div>
+                <strong>أخلاقي 100%</strong>
+                <small>غير لبسنا فيستة Black Hat للستيل</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual: Interactive Real Posters Showcase -->
+        <div class="hero-visual">
+          <div class="poster-stage">
+            <div class="poster-tabs" role="tablist" aria-label="بوسترات المسابقة الرسمية">
+              <button type="button" class="poster-tab active" data-poster="pwn" role="tab" aria-selected="true">
+                👑 أفش Pwn2Own الرسمي
+              </button>
+              <button type="button" class="poster-tab" data-poster="conf" role="tab" aria-selected="false">
+                🐪 أفش مؤتمر جانت 2027
+              </button>
+            </div>
+
+            <div class="poster-frame" id="poster-frame">
+              <div class="poster-badge-float">
+                <span dir="ltr">0 DAY... 0 CHILL! 😂</span>
+              </div>
+
+              <img
+                id="poster-img"
+                src="assets/poster-pwn2own.jpg"
+                alt="الأفش الرسمي لمسابقة Pwn2Own في جانت بتنظيم Smail Man 54 - الجائزة 7000 دج عبر BaridiMob وحقيبة ذكية 420$"
+                class="poster-img"
+              />
+
+              <button type="button" id="poster-zoom-btn" class="poster-zoom-btn" aria-label="كبّر الأفش">
+                🔍 كبّر الأفش واستمتع بالتفاصيل
+              </button>
+            </div>
+
+            <div class="poster-caption" id="poster-caption">
+              <strong>ملاحظة:</strong> الكوب تاع <bdi dir="ltr">Smail Man 54</bdi> والعرش الذهبي ماهمش داخلين في الجائزة، الجمل ممكن يتصور معاك لو عطيتو تمرة دقلة نور.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STATS / ABSURD METRICS STRIP ==================== -->
+    <section class="metrics-strip">
+      <div class="container metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value text-green" dir="ltr">7,000 DA</div>
+          <div class="metric-label">الجائزة النقدية الكبرى</div>
+          <div class="metric-note">سبعميات ألف سنتيم (ناقص 50 دج فري تع BaridiMob)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value text-gold" dir="ltr">420$</div>
+          <div class="metric-label">قيمة الحقيبة الذكية (Real Value)</div>
+          <div class="metric-note">مصدّقة بختم أحمر من عند سماعيل شخصياً</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value text-red" dir="ltr">0%</div>
+          <div class="metric-label">المهارات المطلوبة للمشاركة</div>
+          <div class="metric-note">"No skills? No problem... Just try! 😎"</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value text-white" id="live-hacker-count" dir="ltr">54</div>
+          <div class="metric-label">هاكر مسجل حالياً في الخيمة</div>
+          <div class="metric-note">49 منهم يعرفو غير <code dir="ltr">Inspect Element</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE HACKER TERMINAL ==================== -->
+    <section class="section" id="terminal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" dir="ltr">&gt;_ SYSTEM DIAGNOSTICS</span>
+          <h2>تاستي روحك قبل ما تسجّل: واش نتا صح هاكر؟</h2>
+          <p>اضغط على أي أمر لتحت (ولا اكتب بنفسك في التيرمينال) وخلي سرفور جانت يقيم مستواك بصراحة جارحة 👇</p>
+        </div>
+
+        <div class="terminal-window">
+          <div class="terminal-topbar" dir="ltr">
+            <div class="term-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="term-title">root@djanet-camel-54: ~/pwn2own-2027 (Kali-Sahara-OS)</div>
+            <button type="button" id="term-clear-btn" class="term-mini-btn">clear</button>
+          </div>
+
+          <div class="terminal-body" id="terminal-output" dir="ltr" role="log" aria-live="polite">
+            <div class="term-line dim">Initializing Djanet Cyber-Sahara Kernel v54.0-baridimob...</div>
+            <div class="term-line green">[OK] Camel-Link 4G Satellite connected (Signal: 1 bar, Prayer-assisted)</div>
+            <div class="term-line gold">[WARN] Smail Man 54 is watching you from his golden throne 👑</div>
+            <div class="term-line">Type <span class="text-green">help</span> or click a quick-hack command below to test your skills:</div>
+          </div>
+
+          <div class="terminal-quick-cmds">
+            <button type="button" class="cmd-chip" data-cmd="nmap wifi_jiran" dir="ltr">$ nmap wifi_jiran</button>
+            <button type="button" class="cmd-chip" data-cmd="baridimob --check" dir="ltr">$ baridimob --check</button>
+            <button type="button" class="cmd-chip" data-cmd="whoami" dir="ltr">$ whoami</button>
+            <button type="button" class="cmd-chip" data-cmd="ping google.com" dir="ltr">$ ping google.com</button>
+            <button type="button" class="cmd-chip" data-cmd="camel --status" dir="ltr">$ camel --status</button>
+            <button type="button" class="cmd-chip" data-cmd="sudo hack_bag_price" dir="ltr">$ sudo hack_bag_price</button>
+          </div>
+
+          <form id="terminal-form" class="terminal-input-row" dir="ltr">
+            <span class="term-prompt">root@djanet-54:~#</span>
+            <input
+              type="text"
+              id="terminal-input"
+              class="term-input"
+              placeholder="اكتب أمر هنا (مثلاً: help, smail, hack, ls, clear)..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="submit" class="term-run-btn">ENTER ↵</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== THE LEGENDARY PRIZES SECTION ==================== -->
+    <section class="section section-alt" id="prizes">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">🏆 الجوائز اللي تحبس الأنفاس</span>
+          <h2>مجموع الجوائز: ثروة تاريخية (حسب حسابات سماعيل)</h2>
+          <p>لوين راك رايح لدبي ولا لاس فيغاس لـ <bdi dir="ltr">DEF CON</bdi>؟ في جانت تربح كاش في <bdi dir="ltr">BaridiMob</bdi> وساك فيه ضوء أزرق!</p>
+        </div>
+
+        <!-- Grand Prize Spotlight -->
+        <div class="grand-prize-card">
+          <div class="gp-ribbon">🥇 1er PRIX — الجائزة الكبرى الأسطورية</div>
+
+          <div class="gp-grid">
+            <div class="gp-money">
+              <div class="gp-label">الرصيد النقدي</div>
+              <div class="gp-amount" dir="ltr">7,000 <span>DA</span></div>
+              <div class="gp-baridi">
+                <span class="baridi-pill">📱 Paid via BaridiMob Transfer</span>
+              </div>
+              <p class="gp-funny-desc">
+                سبعميات ألف سنتيم كاملة مكمولة! تبعثلك في الـ <bdi dir="ltr">BaridiMob</bdi> مباشرة بعد ما يطلقو الريزو في بوسطة جانت.
+                كافية باش تشري بها ساندويتش شاورما لكل العائلة ويفضلك حق القهوة (العودة للعاصمة على حسابك خويا).
+              </p>
+            </div>
+
+            <div class="gp-plus" aria-hidden="true">+</div>
+
+            <div class="gp-bag">
+              <div class="gp-label">الهدية الإضافية</div>
+              <div class="gp-bag-title">
+                🎒 الحقيبة الذكية <span class="bag-price-stamp" dir="ltr">420$ (Real Value!)</span>
+              </div>
+              <div class="bag-red-stamp">حقيبة ذكية • قيمة حقيقية</div>
+              <p class="gp-funny-desc">
+                <strong>"هادي يا 420$!"</strong> ساك كحل <bdi dir="ltr">Smart Bag</bdi> فيه خط LED أزرق يشعل في الظلمة باش يعرفوك هاكر حتى في الميترو.
+                تقدّر بـ <strong>420 دولار قيمة حقيقية</strong> (بلا ما تدخل تشوفها في العلمة ولا في <bdi dir="ltr">AliExpress</bdi> — ثق في سماعيل مان 54!).
+              </p>
+              <div class="gp-trophy-bonus">
+                🏆 <strong>+ كأس ذهبي <bdi dir="ltr">1er PRIX</bdi></strong> تحطو فوق التلفزيون تاع الصالون باش الوالدة تصدق بلي راك تقرا الصح ماشي غير تلعب <bdi dir="ltr">FIFA</bdi>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive "Real Value" Currency Converter Joke -->
+          <div class="value-converter">
+            <div class="vc-header">
+              <span>🧮 حاسبة "القيمة الحقيقية" للساك الذكي (420$) + 7,000 دج:</span>
+              <div class="vc-modes" role="group" aria-label="سعر الصرف">
+                <button type="button" class="vc-btn active" data-rate="smail">بسعر سماعيل مان 54</button>
+                <button type="button" class="vc-btn" data-rate="square">بسعر السكوار (السوق السوداء)</button>
+                <button type="button" class="vc-btn" data-rate="bank">بسعر البنك المركزي</button>
+                <button type="button" class="vc-btn" data-rate="eulma">بسعر سوق العلمة 🤫</button>
+              </div>
+            </div>
+            <div class="vc-result" id="vc-result">
+              <div class="vc-total" dir="ltr">≈ 112,000 DA</div>
+              <div class="vc-comment">👑 حسب تقييم Smail Man 54 الرسمي: الساك وحدو بـ 10.5 مليون + 7000 دج = راك مليونير يا خويا! مبروك عليك التقاعد المبكر.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other Places -->
+        <div class="sub-prizes-grid">
+          <div class="prize-card">
+            <div class="prize-rank">🥈 المركز الثاني (2ème Prix)</div>
+            <h3>سيلفي VIP مع الجمل + كاس تاي</h3>
+            <ul>
+              <li>✅ كاس تاي صحراوي بالجمر (المقعد الأول قدام النار)</li>
+              <li>✅ سيلفي رسمي مع الجمل مول النضاضر والكاسكيطة</li>
+              <li>✅ شهادة تقديرية "قريب ربحت 7000 دج" مخدومة بـ <bdi dir="ltr">Word 2007</bdi></li>
+            </ul>
+          </div>
+
+          <div class="prize-card">
+            <div class="prize-rank">🥉 المركز الثالث (3ème Prix)</div>
+            <h3>فلاش ديسك 4GB + دعوة خير</h3>
+            <ul>
+              <li>✅ فلاش ديسك فيها <bdi dir="ltr">Kali Linux</bdi> (و3 أغاني راي بالغلطة)</li>
+              <li>✅ دعوة خير من القلب من عند <bdi dir="ltr">Smail Man 54</bdi></li>
+              <li>✅ الحق القانوني باش تكتب في LinkedIn: <em dir="ltr">"Pwn2Own Finalist"</em></li>
+            </ul>
+          </div>
+
+          <div class="prize-card prize-card-loser">
+            <div class="prize-rank">😭 جائزة الخاسرين (Win or Cry)</div>
+            <h3>غسيل المواعين في الخيمة</h3>
+            <ul>
+              <li>🧼 تغسل كيسان التاي تاع 60 هاكر في برد الصحراء</li>
+              <li>🥖 تنوض على الـ 6 تاع الصباح تجيب الخبز على ظهر الجمل</li>
+              <li>📸 تتصور وأنت تبكي باش نطلعوك في بوستر نسخة 2028</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OFFICIAL RULES SECTION ==================== -->
+    <section class="section" id="rules">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">⚖️ قوانين المسابقة الصارمة</span>
+          <h2>4 قواعد ذهبية: <span dir="ltr" class="text-green">0 Day... 0 Chill! 😂</span></h2>
+          <p>نفس القواعد المكتوبة في الأفش الرسمي، مشروحة بالدارجة باش ما تقولش "ما فهمتش خويا".</p>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-card">
+            <div class="rule-num">01</div>
+            <div class="rule-en" dir="ltr">✅ 0 Day Exploit Competition</div>
+            <h3>جيب ثغرة جديدة ما يعرفها حتى عبد</h3>
+            <p>
+              لازم تجيب <bdi dir="ltr">0-Day</bdi> حقيقي يطيّح السرفور. وإذا ما لقيتش، افتح <bdi dir="ltr">Inspect Element</bdi>، بدّل رصيدك في <bdi dir="ltr">BaridiMob</bdi> لـ 90 مليار وورّيه للجنة... بالك يدوخو ويعطوك الساك!
+            </p>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-num">02</div>
+            <div class="rule-en" dir="ltr">✅ Any Target (Local / Remote)</div>
+            <h3>أي هدف مسموح (محلي ولا عن بُعد)</h3>
+            <p>
+              تقدر تهاكي السرفور تاع المسابقة، البيسي تاع خوك اللي قاعد قدامك، ولا حتى مودام الـ 4G تاع الخيمة.
+              <strong>تحذير:</strong> إذا هاكيت هاتف <bdi dir="ltr">Smail Man 54</bdi> تلقى غير صور جمل ورسالة "الرصيد غير كافي".
+            </p>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-num">03</div>
+            <div class="rule-en" dir="ltr">✅ Be Creative. Be Dangerous.</div>
+            <h3>كون مبدع... وكون خطير في اللوك!</h3>
+            <p>
+              الكود مهم، بصح <strong>الكاريزما 80% من النقطة!</strong>
+              اللي يجي لابس كاقول كحلة (Balaclava)، نضاضر شمس في الليل، وقفازات بالجمجمة وعندو كوب <bdi dir="ltr">HACK THE SYSTEM</bdi> ياخذ +50 نقطة بونس أوتوماتيك.
+            </p>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-num">04</div>
+            <div class="rule-en" dir="ltr">✅ No Mercy. No Second Chance.</div>
+            <h3>لا رحمة، لا شفقة، لا فرصة ثانية</h3>
+            <p>
+              طاحتلك الباتري تاع اللابتوب؟ ربي يعوضك! عندنا كابل رالونج (multiprise) واحد فيه 3 بريزات مقسوم على 60 هاكر.
+              الشاطر هو اللي يحكم البريزة قبل ما يبدا <bdi dir="ltr">Countdown</bdi>.
+            </p>
+          </article>
+        </div>
+
+        <!-- Hilarious Poster #2 Contradiction Callout -->
+        <div class="contradiction-box">
+          <div class="contra-icon">🕵️‍♂️</div>
+          <div class="contra-text">
+            <h4>توضيح قانوني هام حول بوستر "مؤتمر القراصنة الأخلاقيين 2027":</h4>
+            <p>
+              لاحظ بعض المتابعين إنو عنوان المؤتمر هو <strong>"مؤتمر القراصنة الأخلاقيين"</strong>، بينما المنظم في وسط الصورة لابس فيستة فيها بادج كبير مكتوب عليه <span class="badge-blackhat" dir="ltr">BLACK HAT</span>!
+              نؤكد لكم أن الأمر مجرد <strong>تكتيك تمويه صحراوي</strong>: نهار كامل رانا أخلاقيين <bdi dir="ltr">White Hat</bdi>، ومن بعد منتصف الليل كل واحد وضميرو 😂.
+            </p>
+          </div>
+          <button type="button" class="btn-outline btn-sm" id="view-poster2-btn">شوف البوستر #2 👆</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== THE LEGENDARY CREW ==================== -->
+    <section class="section section-alt" id="crew">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">👑 اللجنة المنظمة والحكام</span>
+          <h2>تعرّف على أساطير السايبر سيكوريتي في جانت</h2>
+          <p>طاقم عالمي يجمع بين الخبرة التقنية، الجلوس على العروش الذهبية، وحراسة الإبل.</p>
+        </div>
+
+        <div class="crew-grid">
+          <article class="crew-card crew-boss">
+            <div class="crew-avatar">👑🕶️</div>
+            <div class="crew-role">المؤسس، المنظم، والممول الرسمي</div>
+            <h3 dir="ltr">Smail Man 54</h3>
+            <p>
+              الراجل اللي حطّ <strong>عرش ذهبي</strong> وسط رمال الطاسيلي، بسلسلة ذهبية وكوب مطبوع عليه إسمو.
+              فلسفتو في الحياة: <em>"ما عندكش مهارات؟ ماشي مشكل، المهم شارك ودير ستوري!"</em>
+              هو الوحيد اللي عندو كود السري تاع الـ <bdi dir="ltr">BaridiMob</bdi> (ويارب ما ينساهش ليلة رأس السنة).
+            </p>
+            <div class="crew-tags" dir="ltr">
+              <span>#7000DA_Mogul</span>
+              <span>#GoldenThrone</span>
+              <span>#420BagCEO</span>
+            </div>
+          </article>
+
+          <article class="crew-card crew-camel" id="camel-easter-egg" title="اضغط على الحاج الجمل باش تسمع رأيو!">
+            <div class="crew-avatar">🐪🎧</div>
+            <div class="crew-role">رئيس أمن الشبكات (Chief Security Camel)</div>
+            <h3>الحاج الجمل <small dir="ltr">(DJ Camel)</small></h3>
+            <p>
+              لابس نضاضر كحلين، كاسك غيمينغ، وعلم الجزائر على ظهرو مع كاسكيطة <bdi dir="ltr">DJANET HACKERS</bdi>.
+              يخدم كـ <bdi dir="ltr">Firewall</bdi> طبيعي: أي واحد يحاول يغش ويستعمل <bdi dir="ltr">ChatGPT</bdi> باش يكتب إكسبلويت، الجمل يبصق عليه ديركت.
+            </p>
+            <div class="crew-tags">
+              <span>🔥 اضغط عليّ للبركة</span>
+              <span dir="ltr">#ZeroTrustCamel</span>
+            </div>
+          </article>
+
+          <article class="crew-card">
+            <div class="crew-avatar">🎭👍</div>
+            <div class="crew-role">رئيس لجنة التحكيم (Lead Exploit Judge)</div>
+            <h3>خونا مول ماسك <bdi dir="ltr">Anonymous</bdi></h3>
+            <p>
+              قاعد اللور في الظلمة يعطيك جيم 👍 ويقولك <em dir="ltr">"0 day... 0 chill! 😂"</em>.
+              جامي نحّى الماسك حتى كي يشرب التاي (يشرب بالـ Pipe!).
+              إذا عجبو الكود تاعك يديرلك جيم، إذا ما عجبوش يطفي عليك المولّد الكهربائي.
+            </p>
+            <div class="crew-tags" dir="ltr">
+              <span>#0Day0Chill</span>
+              <span>#ThumbsUpOnly</span>
+              <span>#NoMercy</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCHEDULE SECTION ==================== -->
+    <section class="section" id="schedule">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">📅 برنامج ليلة رأس السنة 2027</span>
+          <h2>ليلة ما تتنساش من قلب الصحراء في جانت</h2>
+          <p>التوقيت بتوقيت الجزائر التقريبي (يعني زيدلو واحد نص ساعة تأخير تع العرب).</p>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time" dir="ltr">18:00</div>
+            <div class="tl-card">
+              <h3>🏕️ الاستقبال وتوزيع الكاقولات السوداء</h3>
+              <p>الوصول للخيمة الكبرى تحت صخور جانت. اللي نسى الكاقول والنضاضر الكحلين نعطوه شاش أزرق باش يحافظ على سرية الهوية قدام الـ FBI.</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time" dir="ltr">19:30</div>
+            <div class="tl-card">
+              <h3>📡 جلسة دعاء جماعي باش يمشي الـ Wi-Fi</h3>
+              <p>تثبيت روتر الـ 4G فوق أعلى صخرة في الطاسيلي وربط الكابل بسنام الجمل. اللي عندو فليكسي زايد يسلف للمنظمين باش نكملو المسابقة.</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time" dir="ltr">20:30</div>
+            <div class="tl-card">
+              <h3>💻 الانطلاق الرسمي لـ <bdi dir="ltr">PWN2OWN DJANET</bdi></h3>
+              <p>15 دقيقة الأولى مخصصة باش كل واحد يفتح <code dir="ltr">cmatrix</code> ويصور Reel بالـ Flash للإنستغرام، ومن بعد يبدا الهاكينغ الصح (أو تكسار الراس في StackOverflow).</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time" dir="ltr">22:15</div>
+            <div class="tl-card">
+              <h3>☕ وقفة التاي الصحراوي + نقاش فلسفي</h3>
+              <p>كاس تاي بالجمر مع موضوع السهرة: <em>"واش Kali Linux خير، ولا Windows 7 Cracké تاع السيبار؟"</em> (ممنوع الضرب باللابتوبات أثناء النقاش).</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time" dir="ltr">23:50</div>
+            <div class="tl-card">
+              <h3>🏆 تسليم الكأس + الساك الذكي (420$) + تحويل BaridiMob</h3>
+              <p>لحظة الحقيقة! سماعيل مان 54 يفتح تطبيق <bdi dir="ltr">BaridiMob</bdi> قدام الجمهور ويحاول يبعث <strong>7,000 دج</strong>. إذا خرجت <em>"Erreur de connexion"</em> نرجعو نبعثوها غدوة في بوسطة جانت.</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-time" dir="ltr">00:00 🎆</div>
+            <div class="tl-card">
+              <h3>🎇 احتفال رأس السنة الجديدة 2027 في الصحراء</h3>
+              <p>الألعاب النارية بين الصخور، الفائز يفرح بساكو، والخاسرين يبداو يغسلو كيسان التاي تحت إشراف الجمل.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REGISTRATION SECTION (THE STAR!) ==================== -->
+    <section class="section section-register" id="register">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">📝 التسجيل الرسمي — 100% باطل</span>
+          <h2>عمّر الفورمولار وادي البادج VIP تاعك دوك!</h2>
+          <p>الأماكن محدودة (حسب عدد كيسان التاي وقدرة المولّد الكهربائي). سجّل قبل ما يعمر البوص تاع جانت!</p>
+        </div>
+
+        <div class="register-layout">
+          <!-- Left/Main Column: Registration Form OR Loading OR VIP Badge -->
+          <div class="reg-card">
+            <!-- STATE 1: THE FORM -->
+            <form id="registration-form" class="reg-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="real-name">الإسم تاعك (ولا اللقب اللي ينادوك بيه في الحومة) *</label>
+                  <input type="text" id="real-name" name="realName" placeholder="مثلاً: رضا الميكرو، أمين السيرفر، سارة كالي..." required />
+                </div>
+
+                <div class="form-group">
+                  <label for="hacker-alias">إسم الهاكر تاعك (<bdi dir="ltr">Hacker Handle</bdi>) *</label>
+                  <div class="input-with-btn">
+                    <input type="text" id="hacker-alias" name="hackerAlias" dir="ltr" placeholder="xX_BaridiMob_Pwner_54_Xx" required />
+                    <button type="button" id="gen-alias-btn" class="btn-mini-gold" title="اقترحلي إسم هاكر ديزاد">
+                      🎲 اقترحلي إسم
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="wilaya">الولاية اللي راك جاي منها *</label>
+                  <select id="wilaya" name="wilaya" required>
+                    <option value="">-- اختر ولايتك (من 01 إلى 58) --</option>
+                    <!-- Populated dynamically with all 58 Algerian Wilayas + funny notes -->
+                  </select>
+                  <small class="field-hint" id="wilaya-joke"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="skill-level">مستوى الهاكينغ تاعك (بكل صراحة بلا خرطي) *</label>
+                  <select id="skill-level" name="skillLevel" required>
+                    <option value="">-- قيّم روحك بصراحة --</option>
+                    <option value="inspect">🥉 نعرف ندير Inspect Element ونبدل النقطة تاع الكشف</option>
+                    <option value="cmatrix">🥈 نحل Kali Linux غير باش ندير ستوري بالخضر (cmatrix)</option>
+                    <option value="wifi">🥇 نهكر الويفي تاع الجيران كي يكون WPS مفتوح</option>
+                    <option value="zeroday">👑 محترف 0-Day صح (بصح جيت غير على جال 7000 دج والتاي)</option>
+                    <option value="noskills">🐪 ما عندي حتى مهارة — طبّقت شعار "No skills? No problem"</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="transport">كيفاش ناوي تجي لجانت (الصحراء الكبرى)؟ *</label>
+                  <select id="transport" name="transport" required>
+                    <option value="">-- اختر وسيلة السفر --</option>
+                    <option value="bus">🚌 بوص عابر للصحراء (36 ساعة مع أغاني الشاب حسني)</option>
+                    <option value="plane">✈️ طيارة (هاكر مرفّه، واش جابك لـ 7000 دج؟)</option>
+                    <option value="camel">🐪 على ظهر جمل (رفقة Chief Security Camel)</option>
+                    <option value="ssh">💻 عبر SSH / Remote (نشارك من تحت الكوفرطة)</option>
+                    <option value="local">🚶‍♂️ وليد جانت (نجي على رجليّ في 5 دقائق)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="target-type">واش هو الهدف اللي ناوي تهاكيه؟ *</label>
+                  <select id="target-type" name="targetType" required>
+                    <option value="local">💻 Local Target (السرفور اللي في الخيمة)</option>
+                    <option value="remote">🌐 Remote Target (هاكر دولي من بعيد)</option>
+                    <option value="router">📶 روتر Djaweb تاع الحومة (باسوورد admin/admin)</option>
+                    <option value="bag">🎒 حساب Smail Man 54 باش نعرف السعر الحقيقي للساك</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- BaridiMob Trap Field -->
+              <div class="form-group">
+                <label for="rip-field">
+                  رقم الـ <bdi dir="ltr">RIP (BaridiMob)</bdi> باش نبعثولك 7000 دج كي تربح <span class="opt-tag">(اختياري)</span>
+                </label>
+                <input
+                  type="text"
+                  id="rip-field"
+                  name="rip"
+                  dir="ltr"
+                  placeholder="00799999000000000054  (ما تحطش تاعك صح يا هاكر 😂 دير واحد وهمي!)"
+                />
+                <div class="rip-warning" id="rip-warning" hidden>
+                  🚨 <strong>آلووو يا هاكر!</strong> راك صح تكتب رقم الـ RIP تاعك في سيت تاع ميمز؟! 😂
+                  هادا أول اختبار Social Engineering وفشلت فيه! بدّلو برقم وهمي قبل ما يشري بيه الجمل تمر!
+                </div>
+              </div>
+
+              <!-- Balaclava Outfit Radio -->
+              <div class="form-group">
+                <label>واش عندك الكاقول (Balaclava) والنضاضر الكحلين لليلة رأس السنة؟ *</label>
+                <div class="radio-pills">
+                  <label class="radio-pill">
+                    <input type="radio" name="outfit" value="كاقول + نضاضر كحلين (واجد للـ Reel)" checked />
+                    <span>🕶️ إيه واجد للـ Reel</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="outfit" value="شاش صحراوي تاع الطاسيلي" />
+                    <span>🧣 لا، عطوني شاش صحراوي</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="outfit" value="ماسك Anonymous (0 day 0 chill)" />
+                    <span>🎭 نجي بماسك Anonymous</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Funny Mandatory Checkboxes -->
+              <div class="pledge-box">
+                <div class="pledge-title">📜 التزامات الشرف الصحراوية (إجبارية):</div>
+                <label class="check-row">
+                  <input type="checkbox" id="chk-tea" required />
+                  <span>أتعهد أمام الله والوطن أني إذا خسرت، <strong>نغسل كيسان التاي</strong> وما نبكيش قدام الجمل.</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" id="chk-bag" required />
+                  <span>أقر وأعترف أن قيمة الحقيبة الذكية هي <strong dir="ltr">420$ (Real Value)</strong> وأقسم أني ما نبحثش عليها في AliExpress.</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" id="chk-ethical" required />
+                  <span>أؤكد أنني "قرصان أخلاقي" 100% (حتى لو جيت لابس بادج <strong dir="ltr">BLACK HAT</strong> للكاريزما).</span>
+                </label>
+              </div>
+
+              <div class="form-error" id="form-error" role="alert" hidden></div>
+
+              <button type="submit" class="btn-primary btn-submit">
+                🚀 أبعث التسجيل — استخرج البادج VIP تاعي دوك!
+              </button>
+              <p class="form-footnote">
+                🔒 بياناتك محمية بأقوى تشفير في الصحراء (<code dir="ltr">ROT13 + دعوة الوالدين</code>) — ما تتبعث حتى لسرفور حقيقي، كلش محفوظ في متصفحك برك.
+              </p>
+            </form>
+
+            <!-- STATE 2: FAKE HACKING VERIFICATION SEQUENCE -->
+            <div id="hacking-loader" class="hacking-loader" hidden>
+              <div class="loader-header" dir="ltr">
+                <span class="spinner"></span>
+                <span>VERIFYING HACKER CREDENTIALS VIA DJANET SAT-LINK...</span>
+              </div>
+              <div class="loader-logs" id="loader-logs" dir="ltr"></div>
+              <div class="loader-bar-wrap">
+                <div class="loader-bar" id="loader-bar"></div>
+              </div>
+            </div>
+
+            <!-- STATE 3: GENERATED VIP HACKER PASS -->
+            <div id="vip-pass-view" class="vip-pass-view" hidden>
+              <div class="success-banner">
+                🎉 مبروك يا أسطورة! تم قبولك رسمياً في <strong>PWN2OWN DJANET 2027</strong>!
+              </div>
+
+              <!-- Visual Interactive VIP Pass Card -->
+              <div class="vip-badge" id="vip-badge-card">
+                <div class="vb-flag-stripe" aria-hidden="true"></div>
+                <div class="vb-top">
+                  <div>
+                    <div class="vb-event" dir="ltr">PWN2OWN IN DJANET • 2027</div>
+                    <div class="vb-org">BY SMAIL MAN 54 • الصحراء الكبرى</div>
+                  </div>
+                  <div class="vb-stamp">VIP<br/>HACKER</div>
+                </div>
+
+                <div class="vb-identity">
+                  <div class="vb-avatar" id="vb-avatar">🥷</div>
+                  <div class="vb-names">
+                    <div class="vb-alias" id="vb-alias" dir="ltr">xX_ZeroDay_54_Xx</div>
+                    <div class="vb-real" id="vb-real">الإسم الحقيقي</div>
+                    <div class="vb-rank-pill" id="vb-rank">رتبة: هاكر Inspect Element</div>
+                  </div>
+                </div>
+
+                <div class="vb-meta-grid">
+                  <div class="vb-meta">
+                    <span>الولاية</span>
+                    <strong id="vb-wilaya">56 - جانت</strong>
+                  </div>
+                  <div class="vb-meta">
+                    <span>وسيلة السفر</span>
+                    <strong id="vb-transport">على ظهر جمل</strong>
+                  </div>
+                  <div class="vb-meta">
+                    <span>اللوك الرسمي</span>
+                    <strong id="vb-outfit">كاقول + نضاضر</strong>
+                  </div>
+                  <div class="vb-meta">
+                    <span>رقم التذكرة</span>
+                    <strong id="vb-ticket" dir="ltr">PWN-DJN-54-0001</strong>
+                  </div>
+                </div>
+
+                <div class="vb-prize-strip">
+                  <span>🎯 الجائزة المحتملة: <strong dir="ltr">7,000 DA (BaridiMob) + 420$ Smart Bag</strong></span>
+                </div>
+
+                <div class="vb-footer">
+                  <div class="vb-camel-seal">
+                    🐪 مصادق عليه من طرف <strong>الحاج الجمل</strong> و <strong>Smail Man 54</strong>
+                  </div>
+                  <div class="vb-barcode" dir="ltr">||| || | |||| || | |||</div>
+                </div>
+              </div>
+
+              <div class="pass-actions">
+                <button type="button" id="download-badge-btn" class="btn-primary">
+                  📥 حمّل البادج (PNG) للستوري
+                </button>
+                <button type="button" id="copy-share-btn" class="btn-outline">
+                  📋 انسخ نص التحدي للواتساب / فيسبوك
+                </button>
+                <button type="button" id="register-another-btn" class="btn-ghost">
+                  🔄 سجّل هاكر آخر (صاحبك)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right/Side Column: Live Desert Hackers Feed -->
+          <aside class="feed-card" aria-label="آخر الهاكرز المسجلين">
+            <div class="feed-header">
+              <div>
+                <h3>🔥 آخر الهاكرز اللي سجلو</h3>
+                <p>مباشر من سرفور الخيمة في جانت</p>
+              </div>
+              <span class="live-dot"><i aria-hidden="true"></i> LIVE</span>
+            </div>
+
+            <div class="feed-list" id="hackers-feed">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="feed-footer-note">
+              ⚠️ <strong>ملاحظة:</strong> 92% من المسجلين قالو "نجي إذا لقيت بلاصة في البوص ولا بعثولي فيزا للطاسيلي".
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ SECTION ==================== -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header">
+          <span class="section-tag">❓ أسئلة تتعاود بزاف في لي كومونتار</span>
+          <h2>كل شي حاب تعرفو (قبل ما تدير الباس)</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>خويا نعرف غير نبدل المودباس تاع الويفي ونركّب ثيم كحل في VS Code، نقدر نشارك؟</summary>
+            <p>
+              <strong>إيه وراسك!</strong> شعار المسابقة واضح في الأفش: <bdi dir="ltr">"No skills? No problem... Just try! 😎"</bdi>.
+              أصلاً نص المشاركين راهم جايين على جال التاي بالجمر والتصويرة مع الجمل مول الكاسك. مرحبا بيك!
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>صح الحقيبة الذكية (Smart Bag) تسوى 420$ قيمة حقيقية؟</summary>
+            <p>
+              يا خويا مكتوبة في الأفش بالخاتم الأحمر <strong>"حقيبة ذكية قيمة حقيقية — Hadi ya 420$ (Real Value)"</strong>.
+              ما تزيدش تحوّس عليها في <bdi dir="ltr">AliExpress</bdi> ولا سوق العلمة باش ما نخسروش الصحبة. فيها ضوء أزرق يشعل، واش راك حاب كثر من هاك؟
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>الـ 7,000 دج ما تخلصش حتى نص تيكي تاع الطيارة لجانت، كيفاش؟</summary>
+            <p>
+              يا ولدي حنا رانا نبنو في <strong>المجد والتاريخ</strong> ماشي في الحسابات البنكية!
+              الطيارة دير 22,000 دج، الجائزة 7,000 دج، يعني راك رابح -15,000 دج + الساك تاع 420$ + كاريزما مدى الحياة مع <bdi dir="ltr">Smail Man 54</bdi>. صفقة القرن!
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>وعلاش مكتوب "مؤتمر القراصنة الأخلاقيين" بصح السيد في البوستر لابس بادج BLACK HAT؟</summary>
+            <p>
+              هاداك يسمّوه في السايبر سيكوريتي <strong>Reverse Psychology</strong> (ولا الخياط تاع جانت غلط في البادج وما حبّيناش نرميو الفيستة خاطر غالية). المهم النية صافية!
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>واش لازم نجيب معايا لليلة رأس السنة في جانت؟</summary>
+            <p>
+              جيب معاك: لابتوب (حتى <bdi dir="ltr">Core 2 Duo</bdi> بطاريتو ميتة مقبول)، كاقول كحلة، نضاضر شمس تاع الليل، رالونج (multiprise) طويلة،
+              ورقم الـ <bdi dir="ltr">RIP</bdi> تاع <bdi dir="ltr">BaridiMob</bdi> حافظو عن ظهر قلب!
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-title" dir="ltr">PWN2OWN <span class="accent-gold">IN DJANET</span> 2027 🇩🇿</div>
+        <p class="footer-tagline" dir="ltr">Code. Exploit. Win (7,000 DA via BaridiMob). Repeat.</p>
+        <p class="footer-disclaimer">
+          😂 <strong>تنبيه كوميدي:</strong> هذه صفحة تسجيل ساخرة (Parody) مبنية على الميم الأسطوري <em>"Pwn2Own in Djanet by Smail Man 54"</em>.
+          لا تكتب رقم الـ RIP الحقيقي ولا كلمة السر تاعك هنا (إذا صح نتا هاكر راك فاهم!). صُمّمت بالحب، التاي الصحراوي، والدارجة الجزائرية.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#top">⬆️ اطلع للفوق</a>
+        <a href="#prizes">🎒 الساك تاع 420$</a>
+        <a href="#register">📝 سجّل دوك</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Poster Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="عرض الأفش بحجم كامل">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="إغلاق">✕ أغلق</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="الأفش الرسمي بحجم كامل" />
+      <div class="lightbox-controls">
+        <button type="button" class="btn-outline btn-sm" id="lb-switch-pwn">أفش Pwn2Own (7000 دج)</button>
+        <button type="button" class="btn-outline btn-sm" id="lb-switch-conf">أفش مؤتمر جانت 2027</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden canvas for exporting downloadable VIP Badge PNG -->
+  <canvas id="badge-export-canvas" width="1080" height="640" hidden></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
